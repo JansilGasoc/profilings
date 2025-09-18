@@ -41,7 +41,7 @@
                 <th>Household No</th>
                 <th>Head</th>
                 <th>Purok</th>
-                <th>Residents</th>
+                <th>Members</th>
             </tr>
         </thead>
         <tbody>
@@ -54,7 +54,8 @@
                         @if ($household->residents->count())
                             <ul style="list-style: none; padding:0; margin:0;">
                                 @foreach ($household->residents as $resident)
-                                    <li>{{ $resident->firstname }} {{ $resident->lastname }} ({{ $resident->age }})</li>
+                                    <li>{{ $resident->firstname }} {{ $resident->lastname }} - ({{ $resident->age }})
+                                        years old</li>
                                 @endforeach
                             </ul>
                         @else

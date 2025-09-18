@@ -26,14 +26,15 @@ class ResidentController extends Controller
     public function bulkPrint(Request $request)
     {
         $ids = $request->input('ids', []);
-        $residents = Resident::whereIn('id', $ids)->with('houseHold')->get();
-        $ids = $request->input('ids', []);
 
         if (empty($ids)) {
-            return redirect()->route('residents.index')->with('error', 'No residents selected.');
+            return redirect()->route('residents.index')
+                ->with('error', 'No residents selected.');
         }
 
-        $residents = Resident::whereIn('id', $ids)->with('houseHold')->get();
+        $residents = Resident::whereIn('id', $ids)
+            ->with('houseHold')
+            ->get();
 
         return view('residents.print', compact('residents'));
     }

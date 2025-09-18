@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('residents', function (Blueprint $table) {
             $table->id();
+            $table->string('household_no')->nullable();
+
             $table->foreignId('house_hold_id')->nullable()->constrained('house_holds')->onDelete('set null');
             $table->string('firstname');
             $table->string('middlename')->nullable();

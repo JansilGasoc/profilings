@@ -43,7 +43,7 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
     Route::resource('residents', ResidentController::class);
 
     Route::resource('households', HouseHoldController::class);
-
+    Route::get('/households', [HouseHoldController::class, 'index'])->name('households.index');
     Route::get('/residents', [ResidentController::class, 'index'])->name('residents.index');
     Route::post('/residents/print', [ResidentController::class, 'bulkPrint'])->name('residents.print');
 

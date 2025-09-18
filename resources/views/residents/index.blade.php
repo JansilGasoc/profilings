@@ -19,8 +19,8 @@
                 </div>
             </form>
 
-            <!-- 📋 Table -->
-            <form method="POST" action="{{ route('residents.print') }}" target="_blank">
+            <!-- 📋 Table + Print Form -->
+            <form method="POST" action="{{ route('residents.print') }}" target="_blank" id="residents-form">
                 @csrf
                 <div class="overflow-x-auto">
                     <table class="w-full border-collapse border border-gray-200 text-sm">
@@ -29,12 +29,25 @@
                                 <th class="p-2 border">
                                     <input type="checkbox" id="select-all">
                                 </th>
-                                <th class="p-2 border">Name</th>
+                                <th class="p-2 border">Household No</th>
+                                <th class="p-2 border">Household ID</th>
+                                <th class="p-2 border">First Name</th>
+                                <th class="p-2 border">Middle Name</th>
+                                <th class="p-2 border">Last Name</th>
                                 <th class="p-2 border">Alias</th>
+                                <th class="p-2 border">Birthday</th>
                                 <th class="p-2 border">Age</th>
                                 <th class="p-2 border">Gender</th>
                                 <th class="p-2 border">Civil Status</th>
-                                <th class="p-2 border">Household</th>
+                                <th class="p-2 border">Voter Status</th>
+                                <th class="p-2 border">Place of Birth</th>
+                                <th class="p-2 border">Citizenship</th>
+                                <th class="p-2 border">Mobile No</th>
+                                <th class="p-2 border">Height</th>
+                                <th class="p-2 border">Weight</th>
+                                <th class="p-2 border">Email</th>
+                                <th class="p-2 border">Father</th>
+                                <th class="p-2 border">Mother</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,12 +57,25 @@
                                         <input type="checkbox" class="row-checkbox" name="ids[]"
                                             value="{{ $resident->id }}">
                                     </td>
-                                    <td class="p-2 border">{{ $resident->firstname }} {{ $resident->lastname }}</td>
-                                    <td class="p-2 border">{{ $resident->alias }}</td>
-                                    <td class="p-2 border">{{ $resident->age }}</td>
-                                    <td class="p-2 border">{{ $resident->gender }}</td>
-                                    <td class="p-2 border">{{ $resident->civil_status }}</td>
-                                    <td class="p-2 border">{{ $resident->houseHold?->household_no }}</td>
+                                    <td class="p-2 border">{{ $resident->household_no ?? 'N/A' }}</td>
+                                    <td class="p-2 border">{{ $resident->house_hold_id ?? 'N/A' }}</td>
+                                    <td class="p-2 border">{{ $resident->firstname }}</td>
+                                    <td class="p-2 border">{{ $resident->middlename ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->lastname }}</td>
+                                    <td class="p-2 border">{{ $resident->alias ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->birthday ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->age ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->gender ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->civil_status ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->voter_status ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->birth_of_place ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->citizenship ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->mobile_no ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->height ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->weight ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->email ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->father ?? '—' }}</td>
+                                    <td class="p-2 border">{{ $resident->mother ?? '—' }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -67,7 +93,7 @@
                     {{ $residents->links() }}
                 </div>
 
-                <!-- 🗂 Bulk Toolbar -->
+                <!-- 🗂 Bulk Toolbar (inside form now) -->
                 <div id="bulk-toolbar"
                     class="hidden fixed bottom-4 right-4 bg-white border shadow-lg rounded-lg p-3 flex space-x-3">
                     <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">

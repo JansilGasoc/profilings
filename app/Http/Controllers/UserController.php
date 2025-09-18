@@ -20,10 +20,10 @@ class UserController extends Controller
         ]);
 
         User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'role' => $validated['role'],
-            'password' => Hash::make($validated['password']),
+            'name' => $request->name,
+            'email' => $request->email,
+            'role' => $request->role, // must be 'staff' to access panel
+            'password' => Hash::make($request->password),
         ]);
 
         return redirect()->route('dashboard')->with('success', 'User created successfully.');

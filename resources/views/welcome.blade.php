@@ -31,15 +31,15 @@
             <h3 class="text-2xl font-bold mb-6 text-gray-800">Login as</h3>
             <div class="space-y-4">
                 <!-- Admin Login -->
-                <a href="/admin/login"
+                <a href="/staff/login"
                     class="block w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-                    👨‍💼 Admin Login
+                    👩‍💻 Staff Login
                 </a>
 
                 <!-- Staff Login -->
-                <a href="{{ route('login') }}?role=staff"
+                <a href="{{ route('login') }}?role=captain"
                     class="block w-full px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
-                    👩‍💻 Staff Login
+                    👨‍💼 Admin Login
                 </a>
             </div>
         </div>

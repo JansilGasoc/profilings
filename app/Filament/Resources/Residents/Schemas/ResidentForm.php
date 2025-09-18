@@ -20,23 +20,24 @@ class ResidentForm
 
                 Select::make('house_hold_id')
                     ->label('Household')
-                    ->options(HouseHold::all()->pluck('household_head', 'id'))
+                    ->options(HouseHold::pluck('household_head', 'id'))
                     ->searchable()
                     ->preload()
-                    ->live() // Make it reactive
+                    ->live()
                     ->afterStateUpdated(function (Set $set, $state) {
                         if ($state) {
                             $household = HouseHold::find($state);
                             if ($household) {
-                                $set('household_number', $household->household_no);
+                                $set('household_no', $household->household_no); // ✅ save to DB
                             }
                         }
                     })
-                    ->columnSpan(1),
+                    ->required(),
 
-                TextInput::make('household_number')
+                TextInput::make('household_no')
                     ->label('Household Number')
-                    ->disabled() // Read-only, auto-filled
+                    ->disabled()
+                    ->dehydrated(true) // ✅ now it will save into residents table
                     ->columnSpan(1),
 
                 TextInput::make('firstname')

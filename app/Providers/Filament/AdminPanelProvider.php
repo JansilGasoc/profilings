@@ -24,8 +24,8 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
-            ->id('admin')
-            ->path('admin')
+            ->id('staff')
+            ->path('staff')
             ->globalSearch(false)
             ->login()
             ->colors([

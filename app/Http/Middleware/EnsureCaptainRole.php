@@ -20,11 +20,11 @@ class EnsureCaptainRole
             return redirect()->route('login');
         }
 
-        if (Auth::user()->role !== 'captain') {
+        if (Auth::user()->role !== 'staff') {
             Auth::logout();
 
             return redirect()->route('login')
-                ->withErrors(['access' => 'Access denied. Only captains can access the admin panel.']);
+                ->withErrors(['access' => 'Access denied. Only staff can access the  panel.']);
         }
 
         return $next($request);

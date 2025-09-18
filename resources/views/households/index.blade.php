@@ -37,15 +37,22 @@
                     <!-- 📋 Table -->
                     <div class="overflow-x-auto">
                         <table class="w-full border-collapse border border-gray-200 text-sm">
-                            <thead class="bg-gray-100">
+                            <thead>
                                 <tr>
                                     <th class="p-2 border">
                                         <input type="checkbox" id="select-all">
                                     </th>
-                                    <th class="p-2 border whitespace-nowrap">Household number</th>
+                                    <th class="p-2 border whitespace-nowrap">Household Number</th>
                                     <th class="p-2 border whitespace-nowrap">Head</th>
                                     <th class="p-2 border whitespace-nowrap">Purok</th>
-                                    <th class="p-2 border whitespace-nowrap">Action</th>
+                                    <th class="p-2 border whitespace-nowrap">Address</th>
+                                    <th class="p-2 border whitespace-nowrap">Ownership</th>
+                                    <th class="p-2 border whitespace-nowrap">House Type</th>
+                                    <th class="p-2 border whitespace-nowrap">Electricity</th>
+                                    <th class="p-2 border whitespace-nowrap">Monthly Income</th>
+                                    <th class="p-2 border whitespace-nowrap">Livelihood</th>
+                                    <th class="p-2 border whitespace-nowrap">Beneficiaries</th>
+                                    <th class="p-2 border whitespace-nowrap">Disaster Risk</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -57,16 +64,21 @@
                                         <td class="p-2 border whitespace-nowrap">{{ $household->household_no }}</td>
                                         <td class="p-2 border whitespace-nowrap">{{ $household->household_head }}</td>
                                         <td class="p-2 border whitespace-nowrap">{{ $household->purok }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->address }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->house_ownership }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->house_type }}</td>
                                         <td class="p-2 border whitespace-nowrap">
-                                            <a href="{{ route('households.show', $household) }}"
-                                                class="text-blue-600 hover:underline">
-                                                View
-                                            </a>
+                                            {{ $household->electricity ? 'yes' : 'no' }}
                                         </td>
+
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->monthly_income }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->livelihood }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->beneficiaries }}</td>
+                                        <td class="p-2 border whitespace-nowrap">{{ $household->disaster_risk }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="p-4 text-center text-gray-500">
+                                        <td colspan="13" class="p-4 text-center text-gray-500">
                                             No households found.
                                         </td>
                                     </tr>

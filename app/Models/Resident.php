@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Resident extends Model
 {
@@ -12,6 +11,7 @@ class Resident extends Model
     use HasFactory;
 
     protected $fillable = [
+        'household_no',
         'house_hold_id',
         'firstname',
         'middlename',
@@ -38,9 +38,10 @@ class Resident extends Model
     ];
 
     // Relationship with HouseHold
-    public function houseHold(): BelongsTo
+    public function houseHold()
     {
-        return $this->belongsTo(HouseHold::class, 'house_hold_no');
+        return $this->belongsTo(HouseHold::class, 'household_no', 'id');
+        // assuming 'household_no' is the foreign key in residents table
     }
 
     // Accessor to get full name

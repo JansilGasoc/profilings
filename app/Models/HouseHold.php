@@ -19,7 +19,6 @@ class HouseHold extends Model
         'house_ownership',
         'house_type',
         'electricity',
-        'electricity_provider',
         'monthly_income',
         'livelihood',
         'beneficiaries',

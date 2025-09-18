@@ -116,20 +116,26 @@
                     <form method="POST" action="{{ route('users.store') }}">
                         @csrf
                         <h2 class="text-lg font-semibold mb-2">Add User</h2>
-                        <input type="text" name="name" placeholder="Name"
+
+                        <input type="text" name="name" placeholder="Name" value="{{ old('name') }}"
                             class="block w-full mb-2 border rounded p-2" required>
-                        <input type="email" name="email" placeholder="Email"
+
+                        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}"
                             class="block w-full mb-2 border rounded p-2" required>
+
                         <label for="">Role</label>
-                        <select name="role" class="block w-full mb-2 border rounded p-2">
-                            <option value="">choose</option>
+                        <select name="role" class="block w-full mb-2 border rounded p-2" required>
+                            <option value="">Choose</option>
+                            <option value="staff" selected>Staff</option>
                             <option value="captain">Admin/Captain</option>
-                            <option value="staff">Staff</option>
                         </select>
+
                         <input type="password" name="password" placeholder="Password"
                             class="block w-full mb-2 border rounded p-2" required>
+
                         <input type="password" name="password_confirmation" placeholder="Confirm Password"
                             class="block w-full mb-2 border rounded p-2" required>
+
                         <div class="flex justify-end space-x-2">
                             <button type="button" onclick="this.closest('dialog').close()"
                                 class="px-4 py-2 bg-gray-300 rounded">Cancel</button>
